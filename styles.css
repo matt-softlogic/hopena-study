@@ -21,15 +21,17 @@ section{padding:48px 0 0}
 .bar-in{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 15px/1 "IBM Plex Sans";letter-spacing:.12em}
 .logo b{color:var(--coral)}
-.logo img{width:34px}
+.logo img{width:44px;height:auto}
 .bar nav{display:flex;gap:14px}
 .bar nav a{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--muted);text-decoration:none;padding:8px 0}
 
 /* hero (from direction A) */
 .hero{padding-top:40px}
-.wordmark{width:min(300px,80%);margin:0 auto}
+.shark{width:min(330px,88%);margin:0 auto}
+.wm{font:700 clamp(44px,14.5vw,96px)/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.1em;padding-left:.1em;white-space:nowrap;color:var(--ink);margin:18px 0 0}
+.wm b{color:var(--coral);font-weight:700}
 .now{margin:14px 0 0;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.hero h1{font-size:30px;font-weight:700;margin:24px 0 14px}
+.hero .tagline{font-size:28px;font-weight:700;margin:24px 0 14px}
 .lede{font-size:18px;color:var(--muted);margin:0 auto;max-width:620px}
 figure{margin:0}
 .bleed{margin-top:32px}
@@ -114,8 +116,8 @@ footer.site{margin-top:60px;background:var(--sea);padding:30px 0 44px;font-size:
 @media (min-width:760px){
   body{font-size:18px}
   h2{font-size:32px}
-  .hero h1{font-size:42px}
-  .wordmark{width:360px}
+  .hero .tagline{font-size:40px}
+  .shark{width:420px}
   .name-card{flex-direction:row;align-items:center}
   .name-card img{flex:none;width:150px}
   .stops li{display:grid;grid-template-columns:150px 1fr;gap:16px}
