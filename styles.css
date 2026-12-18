@@ -101,7 +101,17 @@ table.specs{width:100%;border-collapse:collapse;font-size:15.5px}
 .sys{display:grid;gap:12px}
 .todo{margin-top:12px;background:var(--sea2)}
 
-footer.site{margin-top:60px;background:var(--sea);padding:30px 0 44px;font-size:14px;color:var(--muted)}
+footer.site{margin-top:60px;background:var(--sea);padding:28px 0 36px;color:var(--muted)}
+.foot{display:grid;gap:22px;align-items:start}
+.foot .logo{width:max-content}
+.foot-credit p{margin:0;font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot-credit p+p{margin-top:4px}
+.foot-social p{margin:0 0 10px;font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--coral)}
+.foot-icons{display:flex;gap:8px}
+.foot-icons a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.foot-icons a:hover{border-color:var(--blue);color:var(--blue)}
+.foot-icons a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.foot-icons svg{display:block}
 
 /* journal */
 .post-intro{padding-top:36px}
@@ -169,6 +179,10 @@ footer.site{margin-top:60px;background:var(--sea);padding:30px 0 44px;font-size:
   .journal-page h1{font-size:40px}
   .journal-link{grid-template-columns:minmax(180px,260px) 1fr;gap:18px;align-items:center;padding:14px}
   .journal-link h2{font-size:24px}
+  .foot{grid-template-columns:1fr 1fr 1fr;align-items:center;gap:28px}
+  .foot-credit{text-align:center}
+  .foot-social{justify-self:end;text-align:right}
+  .foot-icons{justify-content:flex-end}
   .maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .maps .map{margin:0}
 }
