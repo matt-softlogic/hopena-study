@@ -1,7 +1,7 @@
 /* Wakarua (currently HOPENA) public page. Mobile-first. */
 :root{--bg:#fff;--sea:#e8f1f5;--sea2:#f3f8fa;--ink:#14232e;--muted:#4f6370;--coral:#c9532c;--coral-l:#fbe9e2;--blue:#1f5f82;--line:#d5e2e9}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:108px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,-apple-system,sans-serif;overflow-wrap:break-word}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--blue)}
@@ -17,13 +17,14 @@ p{margin:0 0 14px}
 section{padding:48px 0 0}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.bar-in{display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:2px 12px;flex-wrap:wrap;padding:8px 20px 4px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:700 15px/1 "IBM Plex Sans";letter-spacing:.12em}
 .logo b{color:var(--coral)}
 .logo img{width:44px;height:auto}
-.bar nav{display:flex;gap:14px}
+.bar nav{display:flex;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:2px 16px}
 .bar nav a{font:500 13px/1 "IBM Plex Mono",monospace;color:var(--muted);text-decoration:none;padding:8px 0}
+.bar nav a[aria-current="page"]{color:var(--ink)}
 
 /* hero (from direction A) */
 .hero{padding-top:40px}
@@ -100,14 +101,56 @@ table.specs{width:100%;border-collapse:collapse;font-size:15.5px}
 .sys{display:grid;gap:12px}
 .todo{margin-top:12px;background:var(--sea2)}
 
-footer.site{margin-top:60px;background:var(--sea);padding:30px 0 44px;font-size:14px;color:var(--muted)}
+footer.site{margin-top:60px;background:var(--sea);padding:28px 0 36px;color:var(--muted)}
+.foot{display:grid;gap:22px;align-items:start}
+.foot .logo{width:max-content}
+.foot-credit p{margin:0;font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}
+.foot-credit p+p{margin-top:4px}
+.foot-social p{margin:0 0 10px;font:500 12px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--coral)}
+.foot-icons{display:flex;gap:8px}
+.foot-icons a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.foot-icons a:hover{border-color:var(--blue);color:var(--blue)}
+.foot-icons a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.foot-icons svg{display:block}
+
+/* journal */
+.post-intro{padding-top:36px}
+.post-intro h1{font-size:26px;font-weight:700;line-height:1.25;margin:0 0 10px}
+.post-intro .label a{color:inherit;text-decoration:none}
+.post-intro .label a:hover{text-decoration:underline}
+.byline{font-style:italic;color:var(--muted);margin:0}
+.essay{padding-top:26px}
+.essay p{margin:0 0 1.15em}
+.post-photo button{all:unset;cursor:zoom-in;display:block;width:100%}
+.bleed.post-photo button{max-width:1200px;margin:0 auto}
+.bleed.post-photo img{aspect-ratio:auto;height:auto;object-fit:contain}
+.post-photo button:focus-visible img{outline:3px solid var(--coral);outline-offset:3px}
+.essay .post-photo{max-width:32.5rem;margin:1.35em auto 1.55em}
+.essay .post-photo img{border-radius:12px;background:var(--sea)}
+.essay .post-photo figcaption{margin-top:8px;font-size:14.5px;line-height:1.5;font-style:italic;color:var(--muted)}
+.post-end{margin-top:8px;padding-top:16px;border-top:1px solid var(--line)}
+.post-end a{font:500 13px/1.4 "IBM Plex Mono",monospace;text-decoration:none}
+.post-end a:hover{text-decoration:underline}
+.journal-page{padding-top:36px}
+.journal-page h1{font-size:32px;font-weight:700;margin:0 0 8px}
+.journal-list{display:grid;gap:16px;margin-top:22px}
+.journal-link{display:grid;gap:12px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}
+.journal-link img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--sea)}
+.journal-link h2{font-size:22px;margin:2px 0 0}
+.journal-meta{font:500 12.5px/1.45 "IBM Plex Mono",monospace;color:var(--blue);margin:0}
+.journal-link .byline{margin-top:4px}
+.journal-link .excerpt{margin:8px 0 0;color:var(--muted)}
+.journal-link:hover h2{color:var(--blue)}
+.journal-link:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.journal-teaser{padding-top:36px}
 
 /* lightbox */
-.lightbox{position:fixed;inset:0;z-index:50;background:rgba(8,16,22,.98);display:flex;align-items:center;justify-content:center;padding:56px 12px 20px}
+.lightbox{position:fixed;inset:0;z-index:50;background:#081016;display:flex;align-items:center;justify-content:center;padding:56px 12px 20px}
 .lightbox[hidden]{display:none}
 .lightbox figure{max-width:1100px;width:100%;text-align:center}
 .lightbox img{max-height:calc(100vh - 150px);width:auto;margin:0 auto;border-radius:6px}
-.lightbox figcaption{color:#dfe8ee;font:400 14px/1.5 "IBM Plex Sans";margin-top:10px;padding:0 40px}
+.lightbox figcaption{color:#dfe8ee;font:400 14px/1.5 "IBM Plex Sans";margin:10px auto 0;padding:0 40px;max-width:40rem}
+.lightbox.is-post figcaption{font-style:italic}
 .lightbox button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer}
 .lightbox .x{top:10px;right:10px}
 .lightbox .prev{left:8px;top:50%;transform:translateY(-50%)}
@@ -129,7 +172,17 @@ footer.site{margin-top:60px;background:var(--sea);padding:30px 0 44px;font-size:
   .two,.sys{grid-template-columns:1fr 1fr}
   .gallery{grid-template-columns:repeat(3,1fr);grid-auto-flow:dense}
   .gallery .wide{grid-column:span 2}
-  .bar nav{gap:22px}
+  html{scroll-padding-top:64px}
+  .bar-in{flex-wrap:nowrap;height:52px;padding:0 20px}
+  .bar nav{flex:none;flex-wrap:nowrap;justify-content:flex-end;gap:22px}
+  .post-intro h1{font-size:36px}
+  .journal-page h1{font-size:40px}
+  .journal-link{grid-template-columns:minmax(180px,260px) 1fr;gap:18px;align-items:center;padding:14px}
+  .journal-link h2{font-size:24px}
+  .foot{grid-template-columns:1fr 1fr 1fr;align-items:center;gap:28px}
+  .foot-credit{text-align:center}
+  .foot-social{justify-self:end;text-align:right}
+  .foot-icons{justify-content:flex-end}
   .maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .maps .map{margin:0}
 }
